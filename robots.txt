@@ -1,2 +1,3 @@
+# Maquette : passer EN_LIGNE = True dans build.py à la mise en ligne
 User-agent: *
 Disallow: /

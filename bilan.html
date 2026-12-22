@@ -3,347 +3,60 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mini-bilan gratuit en 12 questions | Nutrition Specialist</title>
-<meta name="description" content="Répondez à 12 questions, recevez une hypothèse sur vos inconforts et réservez votre rendez-vous.">
+<title>Mini-bilan gratuit en 12 questions | Mizane</title>
+<meta name="description" content="Fatigue, digestion, sommeil : faites le point sur votre alimentation avec un nutrithérapeute. Mini-bilan gratuit en 12 questions, première séance à 75 €.">
 <meta name="robots" content="noindex">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='10' fill='%23138C72'/%3E%3Cpath d='M9 22c0-8 6-13 14-13 0 8-5 14-13 14' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://www.mizane.example/bilan.html">
+<link rel="alternate" hreflang="fr" href="https://www.mizane.example/bilan.html">
+<link rel="alternate" hreflang="en" href="https://www.mizane.example/en/bilan.html">
+<link rel="alternate" hreflang="ar" href="https://www.mizane.example/ar/bilan.html">
+<link rel="alternate" hreflang="x-default" href="https://www.mizane.example/bilan.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mizane">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://www.mizane.example/bilan.html">
+<meta property="og:title" content="Mini-bilan gratuit en 12 questions | Mizane">
+<meta property="og:description" content="Fatigue, digestion, sommeil : faites le point sur votre alimentation avec un nutrithérapeute. Mini-bilan gratuit en 12 questions, première séance à 75 €.">
+<meta property="og:image" content="https://www.mizane.example/assets/partage-fr.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
 <link rel="stylesheet" href="styles.css">
-<style>
-  body{background:var(--bg)}
-  .flow{max-width:760px;margin-inline:auto;padding:32px 24px 96px}
-  .top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:48px}
-  .top a.back{display:flex;align-items:center;gap:8px;font-size:14px;line-height:20px;font-weight:500;text-decoration:none;color:var(--muted)}
-  .demo{background:#FFF6C9;color:#6B5A00;border-radius:16px;padding:12px 16px;font-size:14px;line-height:20px;margin-bottom:32px;display:flex;gap:12px}
-  .stepper{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:48px;position:relative}
-  .stepper::before{content:"";position:absolute;top:24px;inset-inline:16.6%;border-top:3px dashed #9AA8A6}
-  .stepper .bar{position:absolute;top:23px;inset-inline-start:16.6%;height:5px;background:var(--teal-600);border-radius:4px;width:0;transition:width .5s var(--ease)}
-  .st{display:flex;flex-direction:column;align-items:center;gap:8px;position:relative;font-size:16px;line-height:24px;color:var(--muted)}
-  .st b{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#fff;border:3px solid #C9D3D1;font-size:18px;color:var(--muted)}
-  .st.cur{color:var(--teal-600);font-weight:600}.st.cur b{border-color:var(--teal-600);color:var(--teal-600)}
-  .st.done b{background:var(--teal-600);border-color:var(--teal-600);color:#fff}
-  .panel{background:#fff;border-radius:var(--r-2xl);padding:40px}
-  .screen{display:none}.screen.on{display:block;animation:enter .6s var(--ease)}
-  @keyframes enter{from{opacity:0;transform:translateY(16px)}}
-  h1.big{font-size:48px;line-height:48px;color:var(--teal-900)}
-  h1.big span{color:var(--teal-600)}
-  .lead{font-size:18px;line-height:28px;color:var(--muted);margin-top:12px}
-  .qmeta{display:flex;justify-content:space-between;font-size:12px;line-height:16px;font-weight:600;color:var(--muted)}
-  .q-progress b{transition:width .5s var(--ease)}
-  .axis{display:inline-block;font-size:12px;line-height:16px;font-weight:600;padding:4px 12px;border-radius:999px;margin:24px 0 12px}
-  #qText{font-size:30px;line-height:36px;margin-bottom:32px}
-  .nav-q{display:flex;justify-content:space-between;margin-top:32px}
-  .link{background:none;border:0;font:500 16px/24px var(--font);color:var(--teal-600);cursor:pointer;text-decoration:underline;text-underline-offset:4px}
-  .link:disabled{opacity:.3;cursor:default}
-  form .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-  label{display:grid;gap:8px;font-size:14px;line-height:20px;font-weight:600}
-  input[type=text],input[type=email],input[type=tel]{font:400 16px/24px var(--font);padding:12px 16px;border-radius:16px;border:1.5px solid var(--line);background:var(--bg);transition:border-color .3s var(--ease)}
-  input:focus{outline:none;border-color:var(--teal-600);background:#fff}
-  .err{color:#B3261E;font-size:12px;line-height:16px;font-weight:500;min-height:16px}
-  .invalid input{border-color:#B3261E}
-  .consent{display:flex;gap:12px;align-items:flex-start;font-weight:400;margin-top:8px}
-  .consent input{width:20px;height:20px;margin-top:2px;accent-color:var(--teal-700)}
-  .result{border-radius:var(--r-xl);padding:32px;margin:24px 0}
-  .scores{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:24px 0}
-  .score{background:var(--bg);border-radius:16px;padding:16px}
-  .score .meter{height:8px;border-radius:99px;background:#E3E9E8;margin-top:8px;overflow:hidden}
-  .score .meter i{display:block;height:100%;border-radius:99px}
-  .pick{display:grid;gap:12px}
-  .pcard{display:flex;gap:24px;align-items:center;padding:24px;border-radius:24px;border:1.5px solid var(--line);background:#fff;cursor:pointer;text-align:start;font:inherit;transition:border-color .3s var(--ease),transform .3s var(--ease)}
-  .pcard:hover{border-color:var(--teal-600)}
-  .pcard[aria-pressed="true"]{border-color:var(--teal-600);box-shadow:0 0 0 3px rgba(31,122,120,.15)}
-  .pcard .av{width:80px;height:80px;border-radius:50%;display:grid;place-items:center;font-size:32px;flex-shrink:0;border:3px solid var(--teal-600);background:var(--mintsoft);color:var(--teal-600)}
-  .pcard .reco{font-size:12px;line-height:16px;font-weight:600;background:var(--mint);color:var(--teal-900);padding:4px 12px;border-radius:999px;margin-inline-start:auto;align-self:flex-start}
-  .tags{display:flex;gap:8px;margin-top:8px}
-  .tags span{font-size:14px;line-height:20px;background:var(--aqua);color:var(--teal-600);padding:4px 12px;border-radius:999px}
-  .days{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:16px 0}
-  .slots{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-  .day,.slot{font:600 18px/28px var(--font);color:var(--teal-900);padding:12px;border-radius:16px;border:1.5px solid #C9D3D1;background:#fff;cursor:pointer;transition:background-color .3s var(--ease),border-color .3s var(--ease),transform .3s var(--ease)}
-  .day small{display:block;font-weight:400;font-size:14px;line-height:20px;color:var(--muted)}
-  .day:hover,.slot:hover{border-color:var(--teal-600)}
-  .day:active,.slot:active{transform:scale(.98)}
-  .day[aria-pressed="true"],.slot[aria-pressed="true"]{background:var(--teal-600);border-color:var(--teal-600);color:#fff}
-  .day[aria-pressed="true"] small{color:rgba(255,255,255,.85)}
-  .slot:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
-  .tz{display:flex;align-items:center;gap:8px;font-size:14px;line-height:20px;color:var(--muted);margin-bottom:8px}
-  .cta-big{width:100%;justify-content:center;font-size:18px;line-height:28px;padding:16px 24px;margin-top:32px;background:var(--teal-900)}
-  .recap{display:grid;gap:12px;background:var(--bg);border-radius:24px;padding:24px;margin:24px 0}
-  .recap div{display:flex;justify-content:space-between;gap:16px;font-size:16px;line-height:24px}
-  .recap dt{color:var(--muted)}
-  .done-ico{width:80px;height:80px;border-radius:50%;background:var(--mintsoft);color:var(--teal-600);display:grid;place-items:center;font-size:40px;margin-bottom:24px}
-  .foot-note{text-align:center;margin-top:48px;padding-top:24px;border-top:1px solid var(--line);font-size:14px;line-height:20px;color:var(--muted)}
-  @media (max-width:640px){
-    .panel{padding:24px}
-    h1.big{font-size:36px;line-height:40px}
-    #qText{font-size:24px;line-height:32px}
-    form .row,.scores{grid-template-columns:1fr}
-    .days{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-    .day{font-size:14px;line-height:20px;padding:8px 4px}.day small{font-size:12px;line-height:16px}
-    .slots{grid-template-columns:repeat(2,1fr)}
-    .pcard{flex-wrap:wrap;gap:16px}.pcard .reco{margin-inline-start:0}
-    .stepper .st{font-size:14px;line-height:20px}
-  }
-</style>
+<link rel="stylesheet" href="bilan.css">
 </head>
 <body>
 <a class="skip" href="#flow">Aller au contenu</a>
+<p class="strip">Maquette : questions, score et créneaux d’exemple. Rien n’est envoyé ni payé.</p>
 <main class="flow" id="flow">
-  <div class="top">
-    <a class="logo" href="index.html"><span class="logo-mark"><i class="ph ph-leaf"></i></span><span>Nutrition Specialist<small>Réservation de rendez-vous</small></span></a>
-    <a class="back" href="index.html"><i class="ph ph-arrow-left"></i>Retour à l'accueil</a>
-  </div>
+<div class="top"><a class="logo" href="index.html"><img src="assets/logo.svg" width="40" height="40" alt=""><span><b>Mizane</b><small>Cabinet de nutrithérapie</small></span></a><div><p class="top-s">Réservation de rendez‑vous</p><div class="lang" role="group" aria-label="Langue"><a href="bilan.html" lang="fr" hreflang="fr" title="Français" class="on" aria-current="true">FR</a><a href="en/bilan.html" lang="en-GB" hreflang="en-GB" title="English">EN</a><a href="ar/bilan.html" lang="ar" hreflang="ar" title="العربية">عربي</a></div></div></div>
+<a class="back" href="index.html">Retour à l’accueil</a>
+<div class="stepper"><ol aria-label="Étapes"><li class="st cur" data-st="0">Mini-bilan</li><li class="st" data-st="1">Praticien</li><li class="st" data-st="2">Rendez‑vous</li></ol></div>
 
-  <p class="demo"><i class="ph-fill ph-warning"></i><span><b>Maquette.</b> Les 12 questions et le calcul du score sont provisoires, construits sur les 4 axes des anamnèses de Mariam. Ils seront remplacés par son questionnaire.</span></p>
+<section class="screen panel on" id="s-quiz"><div class="qmeta" aria-live="polite"><span id="qCount"></span><span id="qPct"></span></div><div class="q-progress"><b id="qBar"></b></div><h1 id="qText" tabindex="-1"></h1><div class="opts" id="qOpts"></div><div class="nav-q"><button class="link" id="qPrev" type="button">Question précédente</button><span class="caption-5 muted">Votre réponse passe à la question suivante</span></div></section>
 
-  <div class="stepper" aria-label="Étapes">
-    <span class="bar"></span>
-    <div class="st cur" data-st="0"><b>1</b>Mini-bilan</div>
-    <div class="st" data-st="1"><b>2</b>Praticien</div>
-    <div class="st" data-st="2"><b>3</b>Rendez-vous</div>
-  </div>
+<section class="screen panel" id="s-contact"><h1 class="big" tabindex="-1">Où envoyer<br><span>votre résultat ?</span></h1><p class="lead">Vous recevez votre hypothèse par e‑mail, avec le nombre de séances suggéré.</p>
+<form id="fContact" novalidate><div class="row"><label>Prénom<input type="text" name="prenom" autocomplete="given-name" aria-describedby="e-prenom" required><span class="err" id="e-prenom"></span></label><label>Nom<input type="text" name="nom" autocomplete="family-name" aria-describedby="e-nom" required><span class="err" id="e-nom"></span></label></div><div class="row"><label>E‑mail<input type="email" name="email" autocomplete="email" aria-describedby="e-email" required dir="ltr"><span class="err" id="e-email"></span></label><label>Téléphone<input type="tel" name="tel" autocomplete="tel" aria-describedby="e-tel" required dir="ltr" placeholder="+33 6 00 00 00 00"><span class="err" id="e-tel"></span></label></div>
+<fieldset><legend>Vos rappels de rendez‑vous</legend><label class="radio"><input type="radio" name="canal" value="both" checked>E‑mail et WhatsApp</label><label class="radio"><input type="radio" name="canal" value="mail">E‑mail seulement</label></fieldset>
+<label class="consent"><input type="checkbox" name="ok" aria-describedby="e-ok" required><span>J’accepte que mes coordonnées et le résultat de ce mini-bilan soient utilisés pour organiser mon rendez‑vous.</span></label><a class="consent-l" href="confidentialite.html" target="_blank">Politique de confidentialité</a><span class="err" id="e-ok"></span>
+<button class="btn cta-big" type="submit">Voir mon résultat</button></form></section>
 
-  <!-- 1. Questions -->
-  <section class="screen panel on" id="s-quiz" aria-live="polite">
-    <div class="qmeta"><span id="qCount">Question 1 sur 12</span><span id="qPct">8 %</span></div>
-    <div class="q-progress"><b id="qBar"></b></div>
-    <span class="axis" id="qAxis"></span>
-    <h1 id="qText"></h1>
-    <div class="opts" id="qOpts"></div>
-    <div class="nav-q"><button class="link" id="qPrev" type="button">Question précédente</button><span class="caption-5 muted">Une réponse passe à la suite</span></div>
-  </section>
+<section class="screen panel" id="s-result"><h1 class="big" tabindex="-1">Votre mini-bilan<br><span>est terminé</span></h1><p class="lead" id="rSent"></p><div class="result" id="rBox"></div><div class="axs" id="rAxes"></div><div class="syn"><h2>Synthèse et points d’attention</h2><p id="rSyn"></p><p id="rTca" hidden></p></div><p class="body-6 muted r-note">Ce résultat est une hypothèse, pas un diagnostic. En cas de douleur dans la poitrine, de malaise ou de difficulté à respirer, appelez les urgences (15 ou 112 en France).</p><button class="btn cta-big" id="toPick" type="button">Réserver mon rendez‑vous</button></section>
 
-  <!-- 2. Coordonnées -->
-  <section class="screen panel" id="s-contact">
-    <h1 class="big">Où envoyer<br><span>votre résultat ?</span></h1>
-    <p class="lead">Vous recevez l'hypothèse de votre mini-bilan par e‑mail, avec le nombre de séances suggéré.</p>
-    <form id="fContact" novalidate style="display:grid;gap:16px;margin-top:32px">
-      <div class="row">
-        <label>Prénom<input type="text" name="prenom" autocomplete="given-name" required><span class="err"></span></label>
-        <label>Nom<input type="text" name="nom" autocomplete="family-name" required><span class="err"></span></label>
-      </div>
-      <div class="row">
-        <label>E‑mail<input type="email" name="email" autocomplete="email" required><span class="err"></span></label>
-        <label>Téléphone (WhatsApp)<input type="tel" name="tel" autocomplete="tel" placeholder="+33 6 12 34 56 78" required><span class="err"></span></label>
-      </div>
-      <label class="consent"><input type="checkbox" name="rgpd" required><span>J'accepte que mes coordonnées et le résultat de ce mini-bilan soient conservés pour organiser mon rendez-vous. Aucune donnée médicale n'est enregistrée. <a href="confidentialite.html">Politique de confidentialité</a></span></label>
-      <span class="err" id="errRgpd"></span>
-      <button class="btn btn-teal cta-big" type="submit">Voir et recevoir mon résultat <i class="ph ph-arrow-right"></i></button>
-    </form>
-  </section>
+<section class="screen panel" id="s-pick"><h1 class="big" tabindex="-1">Choisissez<br><span>votre praticien</span></h1><p class="lead">Nous vous suggérons une personne selon votre résultat. Vous pouvez en choisir une autre.</p><div class="pick" id="pList"></div><button class="btn cta-big" id="toSlot" type="button">Choisir un créneau</button></section>
 
-  <!-- 3. Résultat -->
-  <section class="screen panel" id="s-result">
-    <h1 class="big">Votre mini-bilan<br><span>est terminé</span></h1>
-    <p class="lead" id="rSent"></p>
-    <div class="result" id="rBox"></div>
-    <h2 class="heading-6">Vos réponses par axe</h2>
-    <div class="scores" id="rScores"></div>
-    <p class="caption-5 muted">Ce résultat est une hypothèse, pas un diagnostic.</p>
-    <button class="btn btn-teal cta-big" id="toPick" type="button">Réserver maintenant mon rendez-vous <i class="ph ph-arrow-right"></i></button>
-  </section>
+<section class="screen" id="s-slot"><h1 class="big" tabindex="-1">Votre mini-bilan<br><span>est terminé</span></h1><p class="lead">Réservez maintenant votre rendez-vous</p><div class="panel slot-prac" id="slotPrac"></div><h2 class="heading-5 slot-h">Choisissez votre créneau</h2>
+<div class="slot-opts"><fieldset><legend>Type de séance</legend><label class="radio"><input type="radio" name="mode" value="visio" checked>Visio</label><label class="radio"><input type="radio" name="mode" value="cabinet">Cabinet</label></fieldset><label>Heure affichée<select id="tz"></select></label></div>
+<div class="days" id="days"></div><div class="slots" id="slots"></div><button class="btn cta-big" id="toPay" type="button" disabled>Confirmer mon rendez-vous</button><p class="center"><button class="link" id="redo" type="button">Modifier mes réponses au mini-bilan</button></p></section>
 
-  <!-- 4. Praticien -->
-  <section class="screen panel" id="s-pick">
-    <h1 class="big">Choisissez<br><span>votre praticien</span></h1>
-    <p class="lead">Nous vous suggérons une personne selon votre résultat. Vous pouvez en choisir une autre.</p>
-    <div class="pick" id="pList" style="margin-top:32px"></div>
-    <button class="btn btn-teal cta-big" id="toSlot" type="button" disabled>Choisir un créneau <i class="ph ph-arrow-right"></i></button>
-  </section>
+<section class="screen panel" id="s-pay"><h1 class="big" tabindex="-1">Dernière étape,<br><span>le paiement</span></h1><dl class="recap" id="recap"></dl><h2 class="heading-6">Votre formule</h2><div class="pick" id="planList"></div><p class="muted y-p">Sur le site final, ce bouton ouvrira le lien de paiement sécurisé du cabinet.</p><button class="btn cta-big" id="pay" type="button"></button><p class="body-6 muted center">Déplacement ou annulation sans frais jusqu’à 48 heures avant.</p></section>
 
-  <!-- 5. Créneau (modèle de Mariam) -->
-  <section class="screen" id="s-slot">
-    <h1 class="big">Réservez maintenant<br><span>votre rendez-vous</span></h1>
-    <div class="panel" style="margin-top:32px;display:flex;gap:24px;align-items:center" id="slotPrac"></div>
-    <h2 class="heading-5" style="margin:40px 0 8px;color:var(--teal-900)">Choisissez votre créneau</h2>
-    <p class="tz"><i class="ph ph-globe-hemisphere-east"></i><span id="tz"></span></p>
-    <div class="days" id="days"></div>
-    <div class="slots" id="slots"></div>
-    <button class="btn btn-teal cta-big" id="toPay" type="button" disabled>Confirmer mon rendez-vous</button>
-    <p style="text-align:center;margin-top:24px"><button class="link" id="redo" type="button">Modifier mes réponses au mini-bilan</button></p>
-  </section>
+<section class="screen panel" id="s-done"><h1 class="big" tabindex="-1">Rendez‑vous<br><span>confirmé</span></h1><p class="lead" id="doneTxt"></p><dl class="recap" id="recap2"></dl><a class="btn btn-soft" href="index.html">Retour à l’accueil</a></section>
 
-  <!-- 6. Paiement -->
-  <section class="screen panel" id="s-pay">
-    <h1 class="big">Dernière étape<br><span>le paiement</span></h1>
-    <dl class="recap" id="recap"></dl>
-    <p class="muted">Vous allez être redirigé vers le lien de paiement sécurisé du cabinet. Le rendez-vous est confirmé dès réception du paiement.</p>
-    <button class="btn btn-teal cta-big" id="pay" type="button">Payer <span class="tbd" style="color:#6B5A00">{{tarif}}</span> et confirmer <i class="ph ph-lock-simple"></i></button>
-    <p class="caption-5 muted" style="margin-top:12px;text-align:center">Maquette : aucun paiement n'est effectué.</p>
-  </section>
-
-  <!-- 7. Confirmé -->
-  <section class="screen panel" id="s-done">
-    <div class="done-ico"><i class="ph ph-check"></i></div>
-    <h1 class="big">Rendez-vous<br><span>confirmé</span></h1>
-    <p class="lead" id="doneTxt"></p>
-    <a class="btn btn-soft" href="index.html" style="margin-top:32px">Retour à l'accueil</a>
-  </section>
-
-  <p class="foot-note">Ce mini-bilan est informatif : il ne remplace pas une consultation médicale.<br><a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a></p>
+<p class="foot-note">Ce mini-bilan est informatif : il ne remplace pas une consultation médicale.<br><a href="mentions-legales.html">Mentions légales</a> <a href="confidentialite.html">Confidentialité</a></p>
 </main>
-
-<script>
-// ---------- Données provisoires (à remplacer par le questionnaire de Mariam) ----------
-const AXES = {
-  cardio:{label:'Cardiovasculaire', bg:'#FBE9E9', fg:'#B3261E'},
-  osteo:{label:'Ostéo-articulaire', bg:'#FBF1DF', fg:'#9A6B00'},
-  emo:{label:'Émotionnel', bg:'#F1E8F7', fg:'#6E3F99'},
-  neuro:{label:'Neurologique', bg:'#E5EEFA', fg:'#2F5E9E'}
-};
-const Q = [
-  ['cardio','Vous essoufflez-vous en montant un ou deux étages ?'],
-  ['osteo','Avez-vous des douleurs ou raideurs articulaires (dos, genoux, poignets) ?'],
-  ['emo','Vous sentez-vous stressé(e) ou dépassé(e) en fin de journée ?'],
-  ['neuro','Avez-vous des maux de tête ou des migraines ?'],
-  ['cardio','Ressentez-vous des palpitations, des jambes lourdes ou des mains froides ?'],
-  ['osteo','Restez-vous assis(e) plus de six heures par jour sans bouger ?'],
-  ['emo','Votre sommeil est-il fragmenté ou non réparateur ?'],
-  ['neuro','Avez-vous des baisses de concentration ou des oublis fréquents ?'],
-  ['cardio','Vos repas sont-ils souvent pris sur le pouce ou riches en produits transformés ?'],
-  ['osteo','Avez-vous une raideur au réveil qui dure plus de quinze minutes ?'],
-  ['emo','Buvez-vous plus de trois cafés ou boissons énergisantes par jour ?'],
-  ['neuro','Avez-vous des vertiges en vous levant ou des fourmillements dans les mains ?']
-];
-const OPTS = ['Jamais','Parfois','Souvent','Presque tous les jours'];
-const PROFILES = {
-  cardio:{title:'Piste cardiovasculaire et hygiène de vie', text:'Vos réponses montrent plusieurs signaux liés au cœur et à la circulation. Une consultation médicale est recommandée en priorité (tension, bilan sanguin) avant tout complément. Ensuite : reprise progressive de l\'activité et révision des repas.', prac:0, sessions:'{{n}}'},
-  osteo:{title:'Piste ostéo-articulaire', text:'Vos réponses évoquent des douleurs et raideurs liées à la posture ou aux articulations. Calcium, vitamine D, protéines et oméga‑3 peuvent soutenir les os et un léger confort articulaire. Parlez à votre médecin avant tout complément si vous suivez un traitement.', prac:1, sessions:'{{n}}'},
-  emo:{title:'Piste stress et sommeil', text:'Vos réponses évoquent un stress élevé et un sommeil peu réparateur. Réduire progressivement les excitants, des repas réguliers et une routine du soir sont de bons points de départ. Si la tristesse s\'installe, parlez-en sans attendre à un médecin.', prac:1, sessions:'{{n}}'},
-  neuro:{title:'Piste fatigue et concentration', text:'Vos réponses évoquent une fatigue avec baisse de concentration. Une carence (fer, vitamine B12, vitamine D) est possible : un bilan biologique chez votre médecin permet de le vérifier. Signalez tout vertige persistant.', prac:0, sessions:'{{n}}'}
-};
-const PRACS = [
-  {role:'Nutrithérapeute', sub:'Alimentation et micronutriments', icon:'ph-carrot'},
-  {role:'Naturopathe', sub:'Hygiène de vie globale', icon:'ph-plant'},
-  {role:'Troubles alimentaires', sub:'Accompagnement médical et psychologique', icon:'ph-heart'}
-];
-
-// ---------- État ----------
-const answers = Array(12).fill(null);
-let i = 0, contact = {}, profileKey = null, prac = null, day = null, slot = null;
-const $ = s => document.querySelector(s);
-const show = (id, step) => {
-  document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id));
-  document.querySelectorAll('.st').forEach(s => {
-    const n = +s.dataset.st;
-    s.classList.toggle('done', n < step); s.classList.toggle('cur', n === step);
-    s.querySelector('b').innerHTML = n < step ? '<i class="ph-bold ph-check"></i>' : n + 1;
-  });
-  $('.stepper .bar').style.width = (step >= 2 ? 66.8 : step * 33.4) + '%';
-  window.scrollTo({top:0, behavior:'smooth'});
-};
-
-// ---------- Questions ----------
-function renderQ(){
-  const [ax, txt] = Q[i];
-  $('#qCount').textContent = `Question ${i+1} sur 12`;
-  $('#qPct').textContent = Math.round((i+1)/12*100) + ' %';
-  $('#qBar').style.width = ((i+1)/12*100) + '%';
-  const a = $('#qAxis'); a.textContent = AXES[ax].label; a.style.background = AXES[ax].bg; a.style.color = AXES[ax].fg;
-  $('#qText').textContent = txt;
-  $('#qOpts').innerHTML = OPTS.map((o,k)=>`<button class="opt" type="button" aria-pressed="${answers[i]===k}" data-k="${k}">${o}</button>`).join('');
-  $('#qPrev').disabled = i === 0;
-}
-$('#qOpts').addEventListener('click', e => {
-  const b = e.target.closest('.opt'); if (!b) return;
-  answers[i] = +b.dataset.k;
-  $('#qOpts').querySelectorAll('.opt').forEach(o => o.setAttribute('aria-pressed', o === b));
-  setTimeout(() => { if (i < 11) { i++; renderQ(); } else show('s-contact', 0); }, 260);
-});
-$('#qPrev').addEventListener('click', () => { if (i > 0) { i--; renderQ(); } });
-
-// ---------- Coordonnées ----------
-$('#fContact').addEventListener('submit', e => {
-  e.preventDefault();
-  const f = e.target; let ok = true;
-  const check = (name, test, msg) => {
-    const input = f[name], lab = input.closest('label'), err = lab.querySelector('.err');
-    const good = test(input.value.trim());
-    lab.classList.toggle('invalid', !good); err.textContent = good ? '' : msg; if (!good) ok = false;
-  };
-  check('prenom', v => v.length > 0, 'Indiquez votre prénom.');
-  check('nom', v => v.length > 0, 'Indiquez votre nom.');
-  check('email', v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v), 'Adresse e‑mail invalide. Exemple : nom@exemple.fr');
-  check('tel', v => v.replace(/[^\d]/g,'').length >= 8, 'Numéro trop court. Ajoutez l\'indicatif, par exemple +33.');
-  $('#errRgpd').textContent = f.rgpd.checked ? '' : 'Votre accord est nécessaire pour recevoir le résultat.';
-  if (!f.rgpd.checked) ok = false;
-  if (!ok) { f.querySelector('.invalid input, input[name=rgpd]:not(:checked)')?.focus(); return; }
-  contact = {prenom:f.prenom.value.trim(), email:f.email.value.trim()};
-  renderResult(); show('s-result', 0);
-});
-
-// ---------- Résultat ----------
-function renderResult(){
-  const sums = {cardio:0, osteo:0, emo:0, neuro:0};
-  Q.forEach(([ax], k) => sums[ax] += answers[k] || 0);
-  profileKey = Object.keys(sums).sort((a,b) => sums[b] - sums[a])[0];
-  const p = PROFILES[profileKey], ax = AXES[profileKey];
-  $('#rSent').textContent = `${contact.prenom}, une copie vient d'être envoyée à ${contact.email}.`;
-  $('#rBox').style.background = ax.bg;
-  $('#rBox').innerHTML = `<span class="caption-3" style="color:${ax.fg}">Hypothèse principale</span><h2 class="heading-5" style="margin:8px 0 12px">${p.title}</h2><p>${p.text}</p><p class="title-3" style="margin-top:16px">Nombre de séances suggéré : <span class="tbd">${p.sessions}</span></p>`;
-  $('#rScores').innerHTML = Object.keys(sums).map(k => `<div class="score"><div class="body-6" style="display:flex;justify-content:space-between"><b>${AXES[k].label}</b><span>${sums[k]} / 9</span></div><div class="meter"><i style="width:${sums[k]/9*100}%;background:${AXES[k].fg}"></i></div></div>`).join('');
-}
-$('#toPick').addEventListener('click', () => { renderPick(); show('s-pick', 1); });
-
-// ---------- Praticien ----------
-function renderPick(){
-  const reco = PROFILES[profileKey].prac;
-  prac = reco;
-  $('#pList').innerHTML = PRACS.map((p,k) => `<button class="pcard" type="button" data-k="${k}" aria-pressed="${k===reco}"><span class="av"><i class="ph ${p.icon}"></i></span><span><span class="heading-6" style="display:block;color:var(--teal-900)"><span class="tbd">[Nom du praticien]</span></span><span class="body-3 muted">${p.role} · ${p.sub}</span><span class="tags"><span>Cabinet</span><span>Visio</span></span></span>${k===reco?'<span class="reco">Suggéré pour vous</span>':''}</button>`).join('');
-  $('#toSlot').disabled = false;
-}
-$('#pList').addEventListener('click', e => {
-  const b = e.target.closest('.pcard'); if (!b) return;
-  prac = +b.dataset.k;
-  $('#pList').querySelectorAll('.pcard').forEach(c => c.setAttribute('aria-pressed', c === b));
-});
-$('#toSlot').addEventListener('click', () => { renderSlots(); show('s-slot', 2); });
-
-// ---------- Créneaux (modèle de Mariam) ----------
-const TIMES = ['09:00','10:30','14:00','15:30','17:00','18:30'];
-let DAYS = [];
-function renderSlots(){
-  const p = PRACS[prac];
-  $('#slotPrac').innerHTML = `<span class="av" style="width:96px;height:96px;border-radius:50%;display:grid;place-items:center;font-size:40px;border:3px solid var(--teal-600);background:var(--mintsoft);color:var(--teal-600);flex-shrink:0"><i class="ph ${p.icon}"></i></span><div><div class="heading-5" style="color:var(--teal-900)"><span class="tbd">[Nom du praticien]</span></div><div class="body-3 muted">${p.role}</div><div class="tags"><span>Cabinet</span><span>Visio</span></div></div>`;
-  const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
-  $('#tz').textContent = `Horaires affichés à votre heure locale (${tz.replace('_',' ')})`;
-  DAYS = []; const d = new Date(); d.setDate(d.getDate() + 1);
-  while (DAYS.length < 5) { if (d.getDay() > 0 && d.getDay() < 6) DAYS.push(new Date(d)); d.setDate(d.getDate() + 1); }
-  day = 0; slot = null;
-  $('#days').innerHTML = DAYS.map((x,k) => `<button class="day" type="button" data-k="${k}" aria-pressed="${k===0}">${x.toLocaleDateString('fr-FR',{weekday:'short'}).replace('.','').replace(/^./,c=>c.toUpperCase())}<small>${x.toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit'})}</small></button>`).join('');
-  renderTimes();
-}
-function renderTimes(){
-  // Créneaux pris simulés, différents selon le jour
-  const taken = TIMES.map((_,k) => (k + day) % 4 === 3);
-  $('#slots').innerHTML = TIMES.map((t,k) => `<button class="slot" type="button" data-k="${k}" ${taken[k]?'disabled aria-label="'+t+' indisponible"':''} aria-pressed="${slot===k}">${t}</button>`).join('');
-  $('#toPay').disabled = slot === null;
-}
-$('#days').addEventListener('click', e => {
-  const b = e.target.closest('.day'); if (!b) return;
-  day = +b.dataset.k; slot = null;
-  $('#days').querySelectorAll('.day').forEach(c => c.setAttribute('aria-pressed', c === b));
-  renderTimes();
-});
-$('#slots').addEventListener('click', e => {
-  const b = e.target.closest('.slot'); if (!b || b.disabled) return;
-  slot = +b.dataset.k;
-  $('#slots').querySelectorAll('.slot').forEach(c => c.setAttribute('aria-pressed', c === b));
-  $('#toPay').disabled = false;
-});
-$('#redo').addEventListener('click', () => { i = 0; renderQ(); show('s-quiz', 0); });
-const when = () => `${DAYS[day].toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})} à ${TIMES[slot]}`;
-$('#toPay').addEventListener('click', () => {
-  $('#recap').innerHTML = `<div><dt>Praticien</dt><dd>${PRACS[prac].role}</dd></div><div><dt>Date</dt><dd>${when()}</dd></div><div><dt>Formule</dt><dd><span class="tbd">{{formule suggérée}}</span></dd></div><div><dt>Rappels</dt><dd>E‑mail et WhatsApp</dd></div>`;
-  show('s-pay', 2);
-});
-$('#pay').addEventListener('click', () => {
-  $('#doneTxt').textContent = `Rendez-vous le ${when()}. La confirmation est envoyée à ${contact.email}, et vous recevrez un rappel par e‑mail et WhatsApp avant la séance.`;
-  show('s-done', 3);
-});
-
-renderQ();
-</script>
+<script type="application/json" id="i18n">{"lang": "fr", "root": "", "locale": "fr-FR", "b": {"title": "Mini-bilan gratuit en 12 questions | Mizane", "sub": "Réservation de rendez‑vous", "back": "Retour à l’accueil", "demo": "Maquette : questions, score et créneaux d’exemple. Rien n’est envoyé ni payé.", "steps": ["Mini-bilan", "Praticien", "Rendez‑vous"], "steps_l": "Étapes", "count": "Question {} sur 12", "prev": "Question précédente", "auto": "Votre réponse passe à la question suivante", "opts": ["Jamais", "Parfois", "Souvent", "Presque tous les jours"], "q": [["cardio", "Êtes‑vous essoufflé(e) en montant un ou deux étages ?", "Essoufflement dans les escaliers"], ["osteo", "Avez‑vous des douleurs au dos, aux genoux ou aux poignets ?", "Douleurs au dos, aux genoux ou aux poignets"], ["emo", "Vous sentez‑vous stressé(e) ou dépassé(e) en fin de journée ?", "Stress en fin de journée"], ["neuro", "Avez‑vous des maux de tête ou des migraines ?", "Maux de tête ou migraines"], ["cardio", "Avez‑vous des palpitations, par exemple après un café ?", "Palpitations"], ["osteo", "Êtes‑vous raide au réveil ou après être resté(e) assis(e) ?", "Raideur au réveil ou en position assise"], ["emo", "Dormez‑vous mal ou vous réveillez‑vous fatigué(e) ?", "Sommeil peu réparateur"], ["neuro", "Avez‑vous du mal à vous concentrer, ou des oublis ?", "Baisse de concentration, oublis"], ["cardio", "Avez‑vous les jambes lourdes ou les mains et pieds froids ?", "Jambes lourdes, mains et pieds froids"], ["osteo", "Passez‑vous vos journées assis(e), sans activité physique ?", "Journées assises, peu d’activité"], ["emo", "Votre relation à la nourriture ou à votre poids vous préoccupe‑t‑elle ?", "Relation à la nourriture préoccupante"], ["neuro", "Avez‑vous des vertiges en vous levant, ou des fourmillements ?", "Vertiges ou fourmillements"]], "c_h": ["Où envoyer", "votre résultat ?"], "c_p": "Vous recevez votre hypothèse par e‑mail, avec le nombre de séances suggéré.", "f": {"prenom": "Prénom", "nom": "Nom", "email": "E‑mail", "tel": "Téléphone", "canal": "Vos rappels de rendez‑vous", "both": "E‑mail et WhatsApp", "mail": "E‑mail seulement"}, "ok": "J’accepte que mes coordonnées et le résultat de ce mini-bilan soient utilisés pour organiser mon rendez‑vous.", "okl": "Politique de confidentialité", "c_btn": "Voir mon résultat", "e": {"prenom": "Indiquez votre prénom.", "nom": "Indiquez votre nom.", "email": "Adresse e‑mail invalide. Exemple : nom@exemple.fr", "tel": "Numéro trop court. Ajoutez l’indicatif, par exemple +33.", "ok": "Votre accord est nécessaire pour recevoir le résultat."}, "r_h": ["Votre mini-bilan", "est terminé"], "r_p": "{}, voici le résultat qui sera envoyé à {}.", "r_k": "Hypothèse principale", "r_syn": "Synthèse et points d’attention", "r_none": "Rien de marquant dans vos réponses.", "r_s": "Nombre de séances suggéré :", "r_note": "Ce résultat est une hypothèse, pas un diagnostic. En cas de douleur dans la poitrine, de malaise ou de difficulté à respirer, appelez les urgences (15 ou 112 en France).", "r_btn": "Réserver mon rendez‑vous", "p": {"cardio": ["Piste circulation et hygiène de vie", "Vos réponses pointent surtout vers le cœur et la circulation. Consultez un médecin en priorité (tension, bilan sanguin), avant tout complément. Ensuite : reprise progressive de la marche et révision des repas."], "osteo": ["Piste os et articulations", "Vos réponses évoquent des raideurs liées à la posture ou aux articulations. Bouger régulièrement et couvrir vos besoins en calcium, vitamine D et protéines sont de bons points de départ. Si vous suivez un traitement, demandez l’avis de votre médecin avant tout complément."], "emo": ["Piste stress et sommeil", "Vos réponses évoquent un stress marqué et un sommeil peu réparateur. Réduire progressivement les excitants, manger à heures régulières et installer une routine du soir peuvent aider. Si la tristesse s’installe, parlez‑en sans attendre à un médecin."], "neuro": ["Piste fatigue et concentration", "Vos réponses évoquent une fatigue avec une concentration en baisse. Une carence est possible : parlez‑en à votre médecin pour envisager un bilan biologique (fer, thyroïde, vitamines B12 et D). Signalez‑lui aussi tout vertige."], "bas": ["Peu d’inconforts signalés", "Vos réponses ne montrent pas d’inconfort marqué. Une séance suffit pour faire le point sur vos habitudes, si vous le souhaitez."]}, "tca": "Votre relation à la nourriture vous préoccupe : nous vous suggérons notre spécialiste des troubles alimentaires. Une prise en charge précoce est recommandée.", "k_h": ["Choisissez", "votre praticien"], "k_p": "Nous vous suggérons une personne selon votre résultat. Vous pouvez en choisir une autre.", "reco": "Suggéré pour vous", "k_btn": "Choisir un créneau", "s_h": ["Votre mini-bilan", "est terminé"], "s_s": "Choisissez votre créneau", "tz": "Heure affichée", "mode": "Type de séance", "s_btn": "Confirmer mon rendez-vous", "redo": "Modifier mes réponses au mini-bilan", "na": "indisponible", "zones": [["Europe/Paris", "Paris"], ["Europe/London", "Londres"], ["Asia/Riyadh", "Riyad"], ["Asia/Dubai", "Dubaï"], ["Asia/Qatar", "Doha"], ["Asia/Kuwait", "Koweït"]], "mine": "Mon heure locale", "y_h": ["Dernière étape,", "le paiement"], "y_f": "Votre formule", "y_sug": "Suggérée", "y_p": "Sur le site final, ce bouton ouvrira le lien de paiement sécurisé du cabinet.", "y_btn": "Payer {} et confirmer", "y_c": "Déplacement ou annulation sans frais jusqu’à 48 heures avant.", "rc": ["Praticien", "Date", "Séance", "Rappels"], "d_h": ["Rendez‑vous", "confirmé"], "d_p": "{}, à bientôt avec {}. Dans la version finale, la confirmation partira à {}.", "foot": "Ce mini-bilan est informatif : il ne remplace pas une consultation médicale.", "s_p": "Réservez maintenant votre rendez-vous"}, "axes": ["Cardiovasculaire", "Ostéo‑articulaire", "Émotionnel", "Neurologique"], "team": [{"name": "Salma Benali", "role": "Nutrithérapeute", "langs": "français, arabe"}, {"name": "Karim Haddad", "role": "Naturopathe", "langs": "français, arabe, anglais"}, {"name": "Yasmine Rahal", "role": "Troubles alimentaires", "langs": "français, anglais"}], "av": "\u003csvg class=\"avatar\" viewBox=\"0 0 64 64\" aria-hidden=\"true\">\u003ccircle cx=\"32\" cy=\"32\" r=\"31\"/>\u003cpath d=\"M32 14a11 11 0 1 1 0 22 11 11 0 0 1 0-22zM13 56c3-12 10-17 19-17s16 5 19 17a31 31 0 0 1-38 0z\"/>\u003c/svg>", "cabinet": "Cabinet", "visio": "Visio", "plans": [{"name": "Séance découverte", "sub": "1 séance de 60 minutes", "price": "75 €", "n": 1}, {"name": "Accompagnement", "sub": "1 bilan et 3 suivis, sur 3 mois", "price": "219 €", "n": 4}, {"name": "Suivi long", "sub": "1 bilan et 6 suivis, sur 6 mois", "price": "359 €", "n": 7}]}</script>
+<script src="bilan.js"></script>
 </body>
 </html>
