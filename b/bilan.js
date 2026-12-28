@@ -1,10 +1,20 @@
 // Mini-bilan : questions → coordonnées → résultat → praticien → créneau → paiement → confirmation
-// Maquette : tout se passe dans la page, rien n'est envoyé ni enregistré.
+// Maquette : tout se passe dans la page, rien n'est envoyé. La réservation passe à la démo du CRM (dossier crm) par la mémoire de l'onglet,
+// sans aucune réponse du mini-bilan, et disparaît quand on le ferme.
 const D = JSON.parse(document.getElementById('i18n').textContent);
 const B = D.b, AX = ['cardio', 'osteo', 'emo', 'neuro'];
 const PRAC_FOR = {cardio: 0, osteo: 1, emo: 1, neuro: 0, bas: 0};
 const TCA_Q = 10; // question sur la relation à la nourriture
 const TIMES = ['09:00', '10:30', '14:00', '15:30', '17:00', '18:30']; // heure du cabinet (Paris)
+// Créneaux déjà pris dans l'agenda de la démo du CRM, et heure de fin de journée de chaque praticien
+const BUSY = [{'2026-12-29': 10, '2026-12-30': 14, '2026-12-31': 9, '2027-01-04': 9, '2027-01-05': 11, '2027-01-06': 14}, {'2026-12-29': 9, '2026-12-30': 11, '2027-01-04': 10, '2027-01-07': 9}];
+const CLOSE = [17, 13];
+const iso = d => [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(n => String(n).padStart(2, '0')).join('-');
+function taken(k) {
+  if (!BUSY[prac]) return (k + day + prac) % 4 === 3;
+  const [h, m] = TIMES[k].split(':').map(Number), at = h + m / 60, b = BUSY[prac][iso(days[day])];
+  return at + 1 > CLOSE[prac] || (b !== undefined && Math.abs(at - b) < 1);
+}
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const fmt = (s, ...a) => { let k = 0; return s.replace(/\{\}/g, () => a[k++]); };
@@ -58,7 +68,7 @@ $('#fContact').addEventListener('submit', e => {
   check('tel', v('tel').replace(/[^\d٠-٩]/g, '').length >= 8);
   check('ok', f.elements.ok.checked);
   if (first) { first.focus(); return; }
-  contact = {prenom: v('prenom'), email: v('email'), canal: f.elements.canal.value === 'both' ? B.f.both : B.f.mail};
+  contact = {prenom: v('prenom'), nom: v('nom'), tel: v('tel'), email: v('email'), canal: f.elements.canal.value === 'both' ? B.f.both : B.f.mail};
   renderResult(); show('s-result', 0);
 });
 
@@ -121,7 +131,7 @@ function renderTimes() {
   $('#tz').value = shownZone();
   if ($('#tz').selectedIndex < 0) $('#tz').value = zone;
   $('#slots').innerHTML = TIMES.map((t, k) => {
-    const off = (k + day + prac) % 4 === 3, c = clock(parisInstant(days[day], t));
+    const off = taken(k), c = clock(parisInstant(days[day], t));
     return `<button class="slot" type="button" data-k="${k}" ${off ? `disabled aria-label="${c}, ${esc(B.na)}"` : ''} aria-pressed="${slot === k}">${c}</button>`;
   }).join('');
   $('#toPay').disabled = slot === null;
@@ -145,7 +155,11 @@ $('#toPay').addEventListener('click', () => {
 $('#planList').addEventListener('click', e => { const b = e.target.closest('.pcard'); if (b) { chosen = +b.dataset.k; press($('#planList'), b); payLabel(); } });
 $('#pay').addEventListener('click', () => {
   $('#doneTxt').textContent = fmt(B.d_p, contact.prenom, D.team[prac].name, contact.email);
-  $('#recap2').innerHTML = recap(); show('s-done', 3);
+  $('#recap2').innerHTML = recap();
+  try {
+    sessionStorage.setItem('mizane-demo', JSON.stringify({lang: D.lang, first: contact.prenom, last: contact.nom, email: contact.email, phone: contact.tel, who: ['Salma Benali', 'Karim Haddad', 'Yasmine Rahal'][prac], date: iso(days[day]), time: TIMES[slot], mode: mode(), plan: chosen, on: new Date().toLocaleDateString('fr-FR', {day: 'numeric', month: 'long', year: 'numeric'})}));
+  } catch { /* stockage refusé : la démo du CRM s'ouvre sans ce rendez-vous */ }
+  show('s-done', 3);
 });
 
 // Réponses déjà données sur l'accueil (bilan.html#r2, ou les 12 : bilan.html#r012301230123)

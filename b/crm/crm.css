@@ -2682,4 +2682,7 @@
 
 .demo-bar{position:relative;z-index:40;background:#d3ea8a;color:#2a0d2e;font:600 14px/1.4 system-ui,sans-serif;padding:8px 16px;display:flex;gap:4px 16px;flex-wrap:wrap;justify-content:center}
 .demo-bar a{text-decoration:underline}
+.demo-new{position:relative;z-index:39;background:#ff7438;color:#2a0d2e;font:500 15px/1.4 system-ui,sans-serif;padding:10px 16px;display:flex;gap:4px 16px;flex-wrap:wrap;justify-content:center}
+.demo-new a{text-decoration:underline;font-weight:700}
+.demo-hit{outline:2px solid #ff7438;outline-offset:-2px}
 .demo-toast{position:fixed;inset-inline:16px;bottom:96px;margin:auto;max-width:420px;z-index:2147483647;background:#2a0d2e;color:#fff;border:1px solid #d3ea8a;border-radius:12px;padding:12px 16px;font:500 15px/1.4 system-ui,sans-serif;text-align:center}
